@@ -77,7 +77,7 @@ export function renderPaymentSummary() {
         body: JSON.stringify({ cart: cart.getItems() })
       });
       const order = await response.json();
-      console.log(order);
       addOrder(order);
+      window.location.href = 'orders.html';
     });
 }
