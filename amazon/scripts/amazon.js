@@ -1,7 +1,11 @@
 import { loadProducts, products } from "../data/products.js";
 import { cart } from './cart@2.js';
 
-loadProducts(renderProducts);
+Promise.all([
+  loadProducts()
+]).then(() => {
+  renderProducts();
+});
 
 function renderProducts() {
   document.querySelector(".cart-quantity").innerHTML = cart.getTotalItemsInCart();
