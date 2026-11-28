@@ -56,20 +56,20 @@ class Clothing extends Product {
 
 export let products = [];
 
-export function loadProducts() {
-  const promise = fetch("https://supersimplebackend.dev/products").then((res) => {
-    return res.json();
-  }).then((body) => {
-    products = body.map((productDetails) => {
-      if (productDetails.type === 'clothing') {
-        return new Clothing(productDetails);
-      }
-      return new Product(productDetails);
-    });
-    console.log('products loaded successfully');
+export async function loadProducts() {
+  const response = await fetch("https://supersimplebackend.dev/products");
+  if (!response.ok) {
+    console.log('not ok');
+  }
+  const body = await response.json();
+  products = body.map((productDetails) => {
+    if (productDetails.type === "clothing") {
+      return new Clothing(productDetails);
+    }
+    return new Product(productDetails);
   });
-  return promise;
-};
+  console.log("products loaded successfully");
+}
 
 export function getProductById(id) {
   return products.find(x => x.getId() === id);
