@@ -1,6 +1,7 @@
 import { getDeliveryOptionById } from "../../data/deliveryOptions.js";
 import { getProductById } from "../../data/products.js";
 import { cart } from "../cart@2.js";
+import { addOrder } from "../orders.js";
 import { formatCurrency } from "../utils/money.js";
 
 export function renderPaymentSummary() {
@@ -77,5 +78,6 @@ export function renderPaymentSummary() {
       });
       const order = await response.json();
       console.log(order);
+      addOrder(order);
     });
 }
