@@ -58,7 +58,6 @@ export let products = [];
 
 export function loadProducts() {
   const promise = fetch("https://supersimplebackend.dev/products").then((res) => {
-    // console.log(res);
     return res.json();
   }).then((body) => {
     products = body.map((productDetails) => {
